@@ -23,7 +23,6 @@ jobs:
   budget:
     name: compile speed (a goal, doesn't block)
     runs-on: ubuntu-latest
-    continue-on-error: true
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -31,4 +30,8 @@ jobs:
           node-version: 24
           cache: npm
       - run: npm ci
-      - run: npm run test:budget
+      - id: budget
+        run: npm run test:budget
+        continue-on-error: true
+      - if: steps.budget.outcome == 'failure'
+        run: echo "::warning title=Compile speed::A compile went over the speed goal on this runner. Timings vary by machine; check npm run test:budget on yours."
