@@ -22,6 +22,8 @@ A language that reads as TypeScript and React and compiles to JavaScript that ca
 ## Commands
 
 - `npm install`, then `npm run build` builds the packages. `npm test` runs the packages' tests and the arena's.
+- `npm run test:budget` times the compiler against its speed goal. It isn't part of `npm test`, since timings vary
+  by machine, but a change to the compiler should keep it passing on your machine.
 - `npx @thixo/cli compile <folder> -o out.js` compiles a program.
 - `npm run check-versions -- origin/main` checks that every package the branch changed has a new version.
 - `npm run bench -- --goal <id>` runs an agent against one goal. It spends real money; ask before running it.
