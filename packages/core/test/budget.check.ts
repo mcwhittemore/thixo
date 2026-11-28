@@ -18,7 +18,7 @@ export const BUDGET = {
   /** A program compiled again in a process that has already compiled it. */
   warmMs: 5,
   /** A program's first compile in a fresh process, after the module has loaded (and warmed itself up). */
-  coldMs: 5,
+  coldMs: 1,
 };
 
 describe("compiling with @thixo/core", () => {
