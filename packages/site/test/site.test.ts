@@ -3,6 +3,9 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { GALLERY } from "../src/gallery-entries.ts";
 import { readProgram } from "../src/programs.ts";
+import { compile } from "@thixo/core";
+import { ESCAPES } from "../src/escapes.ts";
+import { formatErrors } from "../src/format-errors.ts";
 import { openSite } from "./serve-site.ts";
 
 test("the built site compiles the spinner, animates it and shows how to install thixo, under a subpath", async (t) => {
@@ -74,5 +77,23 @@ test("the gallery mounts every program beside its source, and they answer the po
   assert.ok(turn2! > turn1!, `the bloom turns between frames (${turn1} to ${turn2})`);
   assert.equal(await page.locator('[data-testid="gallery-bloom"] ellipse').count(), 12);
 
+  assert.deepEqual(problems, []);
+});
+
+test("each escape on the site still fails to compile as thx, with the error the page shows", async (t) => {
+  const { page, problems } = await openSite(t);
+  await page.locator("#escapes .escape").first().waitFor();
+  assert.equal(await page.locator("#escapes .escape").count(), ESCAPES.length);
+  for (const escape of ESCAPES) {
+    const thx = readFileSync(new URL(`../programs/escapes/${escape.id}/main.thx`, import.meta.url), "utf8");
+    const result = compile({ "main.thx": thx });
+    assert.equal(result.ok, false, `${escape.id} must not compile`);
+    if (result.ok) continue;
+
+    const pair = page.locator(`[data-testid="escape-${escape.id}"]`);
+    assert.equal((await pair.locator('[data-testid="js"]').innerText()).trim(), escape.js);
+    assert.equal((await pair.locator('[data-testid="thx"]').innerText()).trim(), thx.trim());
+    assert.equal((await pair.locator('[data-testid="error"]').innerText()).trim(), formatErrors(result.errors));
+  }
   assert.deepEqual(problems, []);
 });
