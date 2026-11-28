@@ -224,3 +224,4 @@ main(process.argv.slice(2)).then(
     process.exitCode = 1;
   },
 );
+const planted: number = "x";
