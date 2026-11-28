@@ -57,6 +57,7 @@ interface Seen {
   text: string;
   boxes: string[];
   errorText: string[];
+  fields: { field: string; value: string }[];
 }
 
 function arg(args: string[], name: string): string | undefined {
@@ -125,6 +126,10 @@ const seen = (page: Page): Promise<Seen> =>
     text: document.body.innerText.slice(0, 20000),
     boxes: [...document.querySelectorAll('[data-testid="box"]')].map((b) => b.innerHTML.slice(0, 20000)),
     errorText: [...document.querySelectorAll(".error")].map((e) => (e as HTMLElement).innerText),
+    fields: [...document.querySelectorAll<HTMLInputElement | HTMLTextAreaElement>("input, textarea")].map((e, i) => ({
+      field: e.dataset.testid || e.id || e.name || `#${i}`,
+      value: e.value.slice(0, 20000),
+    })),
   }));
 
 async function main(args: string[]): Promise<number> {

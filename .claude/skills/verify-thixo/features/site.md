@@ -40,8 +40,11 @@ Preconditions:
   - `{"press": "Enter"}`, `{"keyDown": "ArrowLeft"}`, `{"keyUp": "ArrowLeft"}`.
   - `{"wait": 300}` waits milliseconds; `{"frames": 3}` waits for that many animation frames.
   - `{"shot": "<name>"}` saves `NN-<name>.png` and a step in `site.json`: `url`, `text`, `boxes` (each box's
-    HTML) and `errorText`.
-  Proven in #31 with a probe program that renders its `usePointer()` and `useKeys()`: `pointer` at (37, 61) in the
+    HTML), `errorText`, and `fields`: each `input` and `textarea`, named by its `data-testid`, `id` or `name`, with
+    its `value`.
+  Proven in #31 with an `<input data-testid="probe-input">` and a `<textarea id="probe-area">` added to `#live` for
+  the run: `type` gave `fields` `probe-input: "hello 37"`, and `type`, `press Enter`, then Shift held with `press KeyX`
+  gave `probe-area: "line one\nX"`. Also proven with a probe program that renders its `usePointer()` and `useKeys()`: `pointer` at (37, 61) in the
   box gave `at 36,60 … inside true`, then `down` and `keyDown ArrowLeft` gave `down true … keys ArrowLeft`.
 - **Errors.** Show that a broken site is reported. A bad program path in `sections.tsx` makes the build fail:
   exit 1, `FAILED: the site didn't build`, and `build.txt` has esbuild's `Could not resolve "../programs/…"`. A
