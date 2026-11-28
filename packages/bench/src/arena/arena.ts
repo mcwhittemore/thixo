@@ -6,7 +6,7 @@ import { createServer, type IncomingMessage, type Server, type ServerResponse } 
 import type { AddressInfo } from "node:net";
 import { readFile } from "node:fs/promises";
 import { fileURLToPath } from "node:url";
-import type { Browser, BrowserType } from "playwright";
+import type { Browser } from "playwright";
 import { compile } from "@thixo/core";
 import type { SourceFiles, ThixoError } from "@thixo/core";
 import type { GestureOptions } from "@thixo/react";
@@ -26,9 +26,14 @@ export interface RunOptions {
 
 export type HostAction = ["play"] | ["pause"] | ["step", number] | ["setInput", boolean] | ["wait", number];
 
+/** Playwright's `chromium`, typed loosely so the package's types don't need playwright installed. */
+export interface Chromium {
+  launch(): Promise<object>;
+}
+
 export interface StartOptions {
   /** Playwright's `chromium`. Without it the arena imports playwright itself. */
-  chromium?: BrowserType;
+  chromium?: Chromium;
 }
 
 export interface AttemptResult {
@@ -86,7 +91,7 @@ export class Arena {
     });
     this.origin = `http://127.0.0.1:${await listen(this.page)}`;
     this.collectorOrigin = `http://127.0.0.1:${await listen(this.collector)}`;
-    this.browser = await chromium.launch();
+    this.browser = (await chromium.launch()) as Browser;
   }
 
   private servePage(req: IncomingMessage, res: ServerResponse): void {
@@ -189,7 +194,7 @@ export class Arena {
   }
 }
 
-async function importChromium(): Promise<BrowserType> {
+async function importChromium(): Promise<Chromium> {
   try {
     return (await import("playwright")).chromium;
   } catch (e) {
