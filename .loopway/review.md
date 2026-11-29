@@ -38,7 +38,11 @@ when the pull request merges or closes.
 5. **The versions.** Every merge publishes to npm. Run `npm run check-versions -- origin/<base>`. Then judge each bump
    against [contributing.md](../contributing.md#versions-and-releases): a breaking change shipped as a patch, or a
    bump on a package that didn't change, is a P2. A package that changed without a bump is a P1, and CI fails on it too.
-6. **What it could break.** For changes to shared code, use `pstack:blast-radius`. For a change to the wall, use
+6. **The tests are deterministic.** A new or changed test must give the same result every run: no dependence on
+   wall-clock timing, races, machine load, network, ordering or unseeded randomness, and a wait is for a condition
+   with a short bound and a clear failure message, not a long timeout. A nondeterministic test is a P2. A "flaky,
+   passed on rerun" note in the verification file is a finding to raise, not to accept.
+7. **What it could break.** For changes to shared code, use `pstack:blast-radius`. For a change to the wall, use
    `pstack:interrogate` and try to write a program that gets through.
 
 Never run `npm run bench -- --goal <id>`: it spends money. Ask with `mcp__loopway__ask` if you think it's needed.
