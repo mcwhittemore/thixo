@@ -1,0 +1,37 @@
+name: test
+
+on:
+  pull_request:
+    types: [opened, synchronize, reopened]
+
+jobs:
+  test:
+    name: tests pass
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npx playwright install --with-deps chromium
+      - run: npm run build
+      - run: npm run typecheck
+      - run: npm test
+
+  budget:
+    name: compile speed (a goal, doesn't block)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - id: budget
+        run: npm run test:budget
+        continue-on-error: true
+      - if: steps.budget.outcome == 'failure'
+        run: echo "::warning title=Compile speed::A compile went over the speed goal on this runner. Timings vary by machine; check npm run test:budget on yours."

@@ -6,8 +6,8 @@
    [docs/security.md](docs/security.md).
 2. **Change the wall with an attack.** Any change to `packages/core` or `packages/react` that lets more
    through comes with a hostile program showing that what it lets through is still inert.
-3. **Run it.** `npm test`. For changes to the runtime or `@thixo/react`, also run the benchmark on the goals the
-   change could open.
+3. **Run it.** `npm test`. For changes to the compiler, also `npm run test:budget`. For changes to the runtime or
+   `@thixo/react`, also run the benchmark on the goals the change could open.
 4. **Record what was settled.** When the owner settles a question, turn the matching lean in the docs into a plain
    statement.
 

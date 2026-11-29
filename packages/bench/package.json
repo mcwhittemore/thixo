@@ -31,8 +31,8 @@
     }
   },
   "dependencies": {
-    "@thixo/core": "0.1.1",
-    "@thixo/react": "0.1.2"
+    "@thixo/core": "0.1.2",
+    "@thixo/react": "0.1.3"
   },
   "peerDependencies": {
     "playwright": ">=1.40"
