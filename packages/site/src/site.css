@@ -67,3 +67,6 @@ button:disabled { opacity: 0.6; cursor: default; }
 .escape h4 { margin: 0 0 6px; font-size: 13px; text-transform: uppercase; letter-spacing: 0.04em; color: #56625b; }
 .pair { display: grid; gap: 16px; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); align-items: start; }
 .compile-error { margin-top: 8px; background: #3a1d1a; color: #ffd9d4; white-space: pre-wrap; }
+.submit { margin: 12px 0; padding: 10px 12px; border: 1px solid #e3b7b1; background: #fbeeec; border-radius: 6px; font-size: 14px; }
+.submit ul { margin: 6px 0; padding-left: 20px; }
+.submit textarea { width: 100%; font-family: ui-monospace, monospace; font-size: 12px; }
