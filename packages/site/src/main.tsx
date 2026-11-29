@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { createRoot } from "react-dom/client";
+import { InstallLine } from "./install.tsx";
 import { pageFor, PAGES } from "./pages.tsx";
 
 function useHash(): string {
@@ -43,6 +44,7 @@ function Site() {
       <main>
         {PAGES.map((p) => (
           <div key={p.id} id={p.id} className="page" hidden={p !== current}>
+            {!p.anchors.includes("install") && <InstallLine />}
             {p.body()}
           </div>
         ))}

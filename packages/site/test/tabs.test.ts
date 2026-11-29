@@ -58,3 +58,22 @@ test("each tab shows only its own page, and the hash picks the tab across clicks
   assert.deepEqual(await shown(page, "playground"), ["playground"], "the hero's button opens the playground");
   assert.deepEqual(problems, []);
 });
+
+test("every tab shows how to install thixo and compile a program", async (t) => {
+  const { page, problems } = await openSite(t);
+  const tabs = await page.locator(".tabs a").evaluateAll((links) => links.map((a) => (a as HTMLAnchorElement).hash.slice(1)));
+  assert.ok(tabs.length >= 5, `the nav lists every page, got ${tabs.join(", ")}`);
+  for (const id of tabs) {
+    await page.locator(".tabs").locator(`a[href="#${id}"]`).click();
+    await page.locator(`#${id}`).waitFor({ state: "visible" });
+    const install = page.locator(`#${id}`).getByText("npm i @thixo/core @thixo/react", { exact: true }).first();
+    assert.ok(await install.isVisible(), `#${id} shows the install command`);
+    assert.match(await page.locator(`#${id}`).innerText(), /npx @thixo\/cli compile/, `#${id} shows how to compile`);
+  }
+
+  await page.locator(".tabs").getByRole("link", { name: "Gallery" }).click();
+  await page.locator("#gallery").getByRole("link", { name: "How to mount it" }).click();
+  await page.locator("#install").waitFor({ state: "visible" });
+  assert.equal(new URL(page.url()).hash, "#install", "the install line links to the full steps on Home");
+  assert.deepEqual(problems, []);
+});
