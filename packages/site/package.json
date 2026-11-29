@@ -6,7 +6,7 @@
   "type": "module",
   "scripts": {
     "build": "node --import tsx src/build.ts",
-    "test": "node --import tsx --test \"test/**/*.test.ts\""
+    "test": "node --conditions=thixo-source --import tsx --test \"test/**/*.test.ts\""
   },
   "dependencies": {
     "@thixo/core": "*",
