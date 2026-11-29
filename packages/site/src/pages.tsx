@@ -2,6 +2,7 @@ import type { ReactNode } from "react";
 import { Escapes } from "./escapes-section.tsx";
 import { Gallery } from "./gallery.tsx";
 import { Home } from "./home.tsx";
+import { OwnAgent } from "./own-agent.tsx";
 import { Playground } from "./playground/playground.tsx";
 
 export interface Page {
@@ -49,6 +50,17 @@ export const PAGES: Page[] = [
           <code>packages/bench/src/goals.ts</code>.
         </p>
         <Playground />
+      </>
+    ),
+  },
+  {
+    id: "own-agent",
+    title: "Bring your own agent",
+    anchors: [],
+    body: () => (
+      <>
+        <h2>Bring your own agent</h2>
+        <OwnAgent />
       </>
     ),
   },

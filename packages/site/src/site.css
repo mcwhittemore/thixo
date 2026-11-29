@@ -70,3 +70,9 @@ button:disabled { opacity: 0.6; cursor: default; }
 .submit { margin: 12px 0; padding: 10px 12px; border: 1px solid #e3b7b1; background: #fbeeec; border-radius: 6px; font-size: 14px; }
 .submit ul { margin: 6px 0; padding-left: 20px; }
 .submit textarea { width: 100%; font-family: ui-monospace, monospace; font-size: 12px; }
+.own-agent-steps { padding-left: 20px; }
+.own-agent-steps li { margin-bottom: 20px; }
+.own-agent-steps h3 { margin: 0 0 4px; font-size: 18px; }
+.own-agent-steps p { margin: 0 0 8px; color: #3b4741; }
+.own-agent-goals { border-collapse: collapse; }
+.own-agent-goals td { padding: 4px 16px 4px 0; border-bottom: 1px solid #dde2de; }
