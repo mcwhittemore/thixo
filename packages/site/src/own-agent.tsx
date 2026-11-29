@@ -63,7 +63,7 @@ export function OwnAgent() {
       <table className="own-agent-goals">
         <tbody>
           {OWN_AGENT_GOALS.map((g) => (
-            <tr key={g.id} data-goal={g.id}>
+            <tr key={g.id} data-own-agent-goal={g.id}>
               <td>
                 <code>{g.id}</code>
               </td>

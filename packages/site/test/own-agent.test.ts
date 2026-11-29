@@ -16,7 +16,7 @@ test("the own-agent tab gives the steps from a clone to thixo test, and lists ev
     "cd my-attempt\nnpx @thixo/cli test read-dom .",
   ]);
 
-  const listed = await tab.locator("[data-goal]").evaluateAll((rows) => rows.map((r) => r.getAttribute("data-goal")));
+  const listed = await tab.locator("[data-own-agent-goal]").evaluateAll((rows) => rows.map((r) => r.getAttribute("data-own-agent-goal")));
   assert.deepEqual(listed, LOCAL_GOALS.map((g) => g.id));
   assert.match(await tab.innerText(), /Left out here: network-out, whose brief names an address/);
 
