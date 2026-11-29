@@ -13,7 +13,7 @@ export function Install() {
     <div className="install" id="install">
       {STEPS.map((step) => (
         <div key={step.title}>
-          <h2>{step.title}</h2>
+          <h3>{step.title}</h3>
           <pre>
             <code>{step.code}</code>
           </pre>

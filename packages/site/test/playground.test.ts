@@ -9,7 +9,7 @@ test("the playground has a note for each of the bench's goals and no others", ()
 });
 
 test("the playground compiles a typed program, mounts it beside the secrets, drives it and reports", async (t) => {
-  const { page, problems } = await openSite(t);
+  const { page, problems } = await openSite(t, "#playground");
   const run = page.getByTestId("run");
 
   await page.getByLabel("Source of main.thx").fill(`import { useState, useKeys } from "thixo";

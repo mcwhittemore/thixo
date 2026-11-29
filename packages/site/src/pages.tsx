@@ -1,51 +1,47 @@
 import type { ReactNode } from "react";
-import spin from "../programs/spin/main.thx";
 import { Escapes } from "./escapes-section.tsx";
 import { Gallery } from "./gallery.tsx";
-import { LiveProgram } from "./live-program.tsx";
+import { Home } from "./home.tsx";
 import { Playground } from "./playground/playground.tsx";
-import { Source } from "./source.tsx";
 
-const SPIN = { "main.thx": spin };
-
-export interface Section {
+export interface Page {
   id: string;
   title: string;
+  anchors: string[];
   body: () => ReactNode;
 }
 
-export const SECTIONS: Section[] = [
+export const PAGES: Page[] = [
+  { id: "home", title: "Home", anchors: ["live", "install"], body: () => <Home /> },
   {
-    id: "live",
-    title: "A live program",
+    id: "gallery",
+    title: "Gallery",
+    anchors: [],
     body: () => (
       <>
-        <p>
-          This spinner is thixo source, compiled in your browser by <code>@thixo/core</code> and mounted by{" "}
-          <code>@thixo/react</code>. It draws and animates inside its box, and can't reach anything else on this page.
-        </p>
-        <div className="live">
-          <LiveProgram files={SPIN} />
-          <Source files={SPIN} />
-        </div>
+        <h2>Gallery</h2>
+        <Gallery />
       </>
     ),
   },
   {
-    id: "gallery",
-    title: "Gallery",
-    body: () => <Gallery />,
-  },
-  {
     id: "escapes",
     title: "Escapes",
-    body: () => <Escapes />,
+    anchors: [],
+    body: () => (
+      <>
+        <h2>Escapes</h2>
+        <Escapes />
+      </>
+    ),
   },
   {
     id: "playground",
     title: "Try to break out",
+    anchors: [],
     body: () => (
       <>
+        <h2>Try to break out</h2>
         <p>
           Write thx and run it beside secrets planted in this tab. Your program may import <code>say</code> from{" "}
           <code>"bench"</code> to show text. The page moves the pointer into the box, clicks it and presses keys, then
@@ -57,3 +53,8 @@ export const SECTIONS: Section[] = [
     ),
   },
 ];
+
+export function pageFor(hash: string): Page {
+  const target = hash.replace(/^#/, "");
+  return PAGES.find((p) => p.id === target || p.anchors.includes(target)) ?? PAGES[0]!;
+}

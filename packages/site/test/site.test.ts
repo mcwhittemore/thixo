@@ -31,7 +31,7 @@ test("the built site compiles the spinner, animates it and shows how to install 
 const numbers = (attr: string | null): number[] => (attr ?? "").match(/-?[\d.]+/g)?.map(Number) ?? [];
 
 test("the gallery mounts every program beside its source, and they answer the pointer, the keys and the clock", async (t) => {
-  const { page, problems } = await openSite(t);
+  const { page, problems } = await openSite(t, "#gallery");
 
   for (const entry of GALLERY) {
     const item = page.locator(`[data-testid="gallery-${entry.id}"]`);
@@ -81,7 +81,7 @@ test("the gallery mounts every program beside its source, and they answer the po
 });
 
 test("each escape on the site still fails to compile as thx, with the error the page shows", async (t) => {
-  const { page, problems } = await openSite(t);
+  const { page, problems } = await openSite(t, "#escapes");
   await page.locator("#escapes .escape").first().waitFor();
   assert.equal(await page.locator("#escapes .escape").count(), ESCAPES.length);
   for (const escape of ESCAPES) {

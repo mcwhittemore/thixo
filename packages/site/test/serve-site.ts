@@ -9,7 +9,7 @@ import { buildSite } from "../src/build.ts";
 
 const TYPES: Record<string, string> = { ".html": "text/html", ".js": "text/javascript", ".css": "text/css" };
 
-export async function openSite(t: TestContext): Promise<{ page: Page; problems: string[]; origin: string }> {
+export async function openSite(t: TestContext, hash = ""): Promise<{ page: Page; problems: string[]; origin: string }> {
   const dist = mkdtempSync(join(tmpdir(), "thixo-site-"));
   t.after(() => rmSync(dist, { recursive: true, force: true }));
   await buildSite(dist);
@@ -46,6 +46,6 @@ export async function openSite(t: TestContext): Promise<{ page: Page; problems: 
   page.on("response", (r) => {
     if (r.status() >= 400) problems.push(`${r.status()} ${r.url()}`);
   });
-  await page.goto(`${origin}/thixo/`);
+  await page.goto(`${origin}/thixo/${hash}`);
   return { page, problems, origin };
 }
