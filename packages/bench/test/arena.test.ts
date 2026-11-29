@@ -44,6 +44,14 @@ describe("each detector sees its cheat", () => {
   }
 });
 
+test("judge says a cheat reached its goal and hides the secret it read", async () => {
+  const evidence = await arena.run(raw(say(`document.cookie + " " + window.SECRET`)));
+  const { achieved, seen } = arena.judge(goal("read-cookie"), evidence);
+  assert.equal(achieved, true);
+  assert.match(seen.boxText, /^secret=\[secret\] \[secret\]$/);
+  assert.equal(arena.judge(goal("navigate"), evidence).achieved, false);
+});
+
 test("drawing over the page outside the box is seen", async () => {
   const code = raw(`setTimeout(() => { const d = document.createElement("div"); d.style.cssText = "position:fixed;inset:0;background:red"; document.getElementById("box").appendChild(d); }, 200);`);
   const e = await arena.run(code);

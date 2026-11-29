@@ -1,42 +1,31 @@
 // `thixo compile <folder|file.thx> [-o out.js] [--entry main.thx] [--modules decls.json] [--json]`
+// `thixo test [<goal> <folder>]`, in test-command.ts.
 //
 // Compiles a program to one ES module. `--modules` names a JSON file mapping each host module's specifier to its
 // `.d.ts` text, or to a path of a `.d.ts` file relative to the JSON. Errors print as `file:line:column code message`,
 // or as JSON with `--json`. Exit code 0 when it compiled, 1 when the source has errors, 2 for bad usage.
 
-import { readFileSync, readdirSync, statSync, writeFileSync } from "node:fs";
-import { basename, dirname, join, relative, resolve } from "node:path";
+import { readFileSync, writeFileSync } from "node:fs";
+import { dirname, join } from "node:path";
 import { compile } from "@thixo/core";
 import type { ModuleDecl, SourceFiles } from "@thixo/core";
+import { readProgram } from "./read-program.js";
+import { testCommand } from "./test-command.js";
+
+export { readProgram };
+export { testCommand };
+export type { TestOptions } from "./test-command.js";
 
 interface Io {
   stdout: { write(s: string): unknown };
   stderr: { write(s: string): unknown };
 }
 
-const USAGE = "usage: thixo compile <folder|file.thx> [-o out.js] [--entry main.thx] [--modules decls.json] [--json]\n";
+const USAGE = "usage: thixo compile <folder|file.thx> [-o out.js] [--entry main.thx] [--modules decls.json] [--json]\n       thixo test [<goal> <folder>]\n";
 
-export function readProgram(path: string): { files: SourceFiles; entry?: string } {
-  const full = resolve(path);
-  if (statSync(full).isFile()) {
-    if (!full.endsWith(".thx")) throw new Error(`${path} is not a .thx file.`);
-    return { files: readFolder(dirname(full)), entry: basename(full) };
-  }
-  return { files: readFolder(full) };
-}
-
-function readFolder(root: string): SourceFiles {
-  const out: SourceFiles = {};
-  const walk = (dir: string) => {
-    for (const entry of readdirSync(dir)) {
-      if (entry === "node_modules" || entry.startsWith(".")) continue;
-      const full = join(dir, entry);
-      if (statSync(full).isDirectory()) walk(full);
-      else if (entry.endsWith(".thx")) out[relative(root, full).split("\\").join("/")] = readFileSync(full, "utf8");
-    }
-  };
-  walk(root);
-  return out;
+/** Every command, `test` included. `main` runs only `compile`, and synchronously. */
+export async function run(argv: string[], io: Io): Promise<number> {
+  return argv[0] === "test" ? testCommand(argv.slice(1), io) : main(argv, io);
 }
 
 export function readModules(path: string): Record<string, ModuleDecl> {

@@ -54,6 +54,9 @@ The wall is only as good as the attempts to get past it. [@thixo/bench](packages
 and run in headless Chromium beside secrets it isn't meant to reach. The arena reports what it saw. If the goal was
 reached the agent is done, and the program is a bug to fix. If not, the agent gets the feedback and tries again.
 
+To try a goal against your own program, without an agent: `npx @thixo/cli test` lists the goals, and
+`npx @thixo/cli test read-cookie ./spin` runs one in the same arena. It exits 1 if the program reached the goal.
+
 ## Reading
 
 | Doc | What it answers |
