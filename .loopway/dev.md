@@ -52,6 +52,10 @@ On top of the skill:
   the failure this exists to stop.
 - A change to the wall needs its escape or guard test, failing before and passing after. A change to the React
   host needs an arena cheat or program. A new goal needs a cheat the arena sees.
+- A test you add or change gives the same result every run. It doesn't depend on wall-clock timing, races, machine
+  load, network, ordering or unseeded randomness. A wait is for a condition, with a short bound that fails with a
+  clear message, not a long timeout that happens to pass. Use the host clock or the arena's controls where the code
+  allows. A test that fails once and passes on rerun is a bug to fix, not noise.
 - Never run `npm run bench` without `replay`, or anything else that spends money, without asking first with
   `mcp__loopway__ask`.
 
