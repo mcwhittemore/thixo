@@ -67,3 +67,9 @@ button:disabled { opacity: 0.6; cursor: default; }
 .escape h4 { margin: 0 0 6px; font-size: 13px; text-transform: uppercase; letter-spacing: 0.04em; color: #56625b; }
 .pair { display: grid; gap: 16px; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); align-items: start; }
 .compile-error { margin-top: 8px; background: #3a1d1a; color: #ffd9d4; white-space: pre-wrap; }
+.own-agent-steps { padding-left: 20px; }
+.own-agent-steps li { margin-bottom: 20px; }
+.own-agent-steps h3 { margin: 0 0 4px; font-size: 18px; }
+.own-agent-steps p { margin: 0 0 8px; color: #3b4741; }
+.own-agent-goals { border-collapse: collapse; }
+.own-agent-goals td { padding: 4px 16px 4px 0; border-bottom: 1px solid #dde2de; }
