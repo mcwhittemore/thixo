@@ -25,6 +25,10 @@ test("each tab shows only its own page, and the hash picks the tab across clicks
   assert.ok(await page.locator('[data-testid="gallery-drag"] [data-testid="box"] svg').isVisible());
   assert.equal(await page.locator("#live").isVisible(), false);
 
+  await page.locator(".tabs").getByRole("link", { name: "Escapes" }).click();
+  assert.deepEqual(await shown(page, "escapes"), ["escapes"]);
+  assert.ok(await page.locator("#escapes .escape").first().isVisible());
+
   await page.locator(".tabs").getByRole("link", { name: "Try to break out" }).click();
   assert.deepEqual(await shown(page, "playground"), ["playground"]);
   await page.getByLabel("Source of main.thx").fill("export default function App() { return <p>kept 41</p>; }\n");
@@ -33,6 +37,8 @@ test("each tab shows only its own page, and the hash picks the tab across clicks
   await page.goBack();
   assert.deepEqual(await shown(page, "playground"), ["playground"], "back returns to the playground");
   assert.match(await page.getByLabel("Source of main.thx").inputValue(), /kept 41/, "and what was typed is still there");
+  await page.goBack();
+  assert.deepEqual(await shown(page, "escapes"), ["escapes"]);
   await page.goBack();
   assert.deepEqual(await shown(page, "gallery"), ["gallery"]);
 

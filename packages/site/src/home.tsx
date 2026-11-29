@@ -42,6 +42,10 @@ export function Home() {
           <h3>Gallery</h3>
           <p>Programs that drag, take keys and animate, each beside its source.</p>
         </a>
+        <a className="card" href="#escapes">
+          <h3>Escapes</h3>
+          <p>Programs that reach past their box as JavaScript, and the error each gets as thx.</p>
+        </a>
         <a className="card" href="#playground">
           <h3>Try to break out</h3>
           <p>Write a program and run it beside secrets planted in this tab. See what it can reach.</p>
