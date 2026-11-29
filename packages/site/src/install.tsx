@@ -6,7 +6,8 @@ const STEPS = [
     code: `import { load, mount } from "@thixo/react";
 mount(document.getElementById("box")!, await load(code));`,
   },
-];
+] as const;
+const [INSTALL, COMPILE] = STEPS;
 
 export function Install() {
   return (
@@ -20,5 +21,17 @@ export function Install() {
         </div>
       ))}
     </div>
+  );
+}
+
+export function InstallLine() {
+  return (
+    <aside className="install-line" aria-label="Install thixo">
+      <code>{INSTALL.code}</code>
+      <span>
+        then <code>{COMPILE.code}</code>
+      </span>
+      <a href="#install">How to mount it</a>
+    </aside>
   );
 }
