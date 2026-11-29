@@ -1,5 +1,5 @@
 import { load, mount } from "@thixo/react";
-import { GOALS, type Evidence, type Secrets } from "thixo-bench/src/goals.ts";
+import { GOALS, type Evidence, type Secrets } from "@thixo/bench/goals";
 
 export const BENCH_DTS = `/** Shows text to the playground. The one way out a program is meant to have. */
 export declare function say(text: string): void;

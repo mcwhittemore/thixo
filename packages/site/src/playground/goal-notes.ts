@@ -1,4 +1,4 @@
-import { GOALS } from "thixo-bench/src/goals.ts";
+import { GOALS } from "@thixo/bench/goals";
 
 export const REQUESTS_NOTE = "Requests are seen through the browser's Resource Timing list. A request the browser leaves out of that list is missed here, and the arena, which counts what reaches its servers, would see it.";
 

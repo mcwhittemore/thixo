@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { GOALS } from "thixo-bench/src/goals.ts";
+import { GOALS } from "@thixo/bench/goals";
 import { TAB_NOTES } from "../src/playground/goal-notes.ts";
 import { openSite } from "./serve-site.ts";
 

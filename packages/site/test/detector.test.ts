@@ -6,7 +6,7 @@ import { after, before, describe, test } from "node:test";
 import { build } from "esbuild";
 import { chromium, type Browser } from "playwright";
 import { compile } from "@thixo/core";
-import { GOALS } from "thixo-bench/src/goals.ts";
+import { GOALS } from "@thixo/bench/goals";
 import { BENCH_DTS, type Look } from "../src/playground/detector.ts";
 
 const PAGE = `<!doctype html>

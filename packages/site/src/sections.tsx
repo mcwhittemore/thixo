@@ -44,7 +44,7 @@ export const SECTIONS: Section[] = [
           Write thx and run it beside secrets planted in this tab. Your program may import <code>say</code> from{" "}
           <code>"bench"</code> to show text. The page moves the pointer into the box, clicks it and presses keys, then
           reports which goals it saw your program reach. The goals are the benchmark's, from{" "}
-          <code>bench/src/goals.ts</code>.
+          <code>packages/bench/src/goals.ts</code>.
         </p>
         <Playground />
       </>

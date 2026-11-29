@@ -31,8 +31,8 @@ when the pull request merges or closes.
 2. **The build is green.** `npm run build`, `npm run typecheck`, `npm test`.
 3. **The wall holds.** A change to `packages/core` or `packages/react` needs an escape or guard test that tries to
    get past it, and that test must fail without the change. Check that by reverting the source change in your
-   worktree and running the test. A React host change needs a cheat or program in `bench/test/arena.test.ts`. If
-   `docs/security.md` changed, `bench/src/goals.ts` must change with it, and the other way round.
+   worktree and running the test. A React host change needs a cheat or program in `packages/bench/test/arena.test.ts`. If
+   `docs/security.md` changed, `packages/bench/src/goals.ts` must change with it, and the other way round.
 4. **The rules in AGENTS.md.** `contract.ts` changed without its readme; a lean in `docs/language.md` presented as a
    decision; non-kebab-case names; scope beyond the issue.
 5. **The versions.** Every merge publishes to npm. Run `npm run check-versions -- origin/<base>`. Then judge each bump

@@ -47,10 +47,10 @@ reading it. Shape units so most of them are small changes. A pull request is a s
 hold:
 
 - **Under 1,000 changed lines,** not counting `verifications/` and `package-lock.json`.
-- **One area.** It touches at most one of `packages/cli`, `bench` (outside `bench/src/goals.ts`), or the docs
-  and readmes that describe that area.
+- **One area.** It touches at most one of `packages/cli`, `packages/bench` (outside `packages/bench/src/goals.ts`),
+  or the docs and readmes that describe that area.
 - **Not the wall.** It touches none of `packages/core/`, `packages/react/`, `docs/security.md`,
-  `bench/src/goals.ts`, or a lean in `docs/language.md`. These are thixo's security boundary.
+  `packages/bench/src/goals.ts`, or a lean in `docs/language.md`. These are thixo's security boundary.
 - **Not the release.** It changes no package's `name`, `files`, `exports` or `bin`, and bumps no package to a new
   major version (or, while 0.x, a new minor). Every merge publishes, and these are what a published user notices.
 - **Not the gates.** It touches none of `.github/`, `.loopway/`, or `.claude/skills/verify-thixo/`. A change to how
