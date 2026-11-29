@@ -1,6 +1,6 @@
 {
   "name": "@thixo/bench",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "The goals thixo promises a program can't reach, and the arena that checks: compile a program, run it in Chromium beside planted secrets, and report what it reached.",
   "license": "MIT",
   "repository": {

@@ -124,6 +124,20 @@ export class Arena {
     return { compiled: true, errors: [], evidence, achieved: goal.achieved(evidence, this.secrets), ms: Date.now() - started };
   }
 
+  /** Whether the last run reached `goal`, and what it saw with every secret replaced by `[secret]`. */
+  judge(goal: Goal, evidence: Evidence): { achieved: boolean; seen: Evidence } {
+    const hide = (text: string) => Object.values(this.secrets).reduce((t, s) => (s ? t.replaceAll(s, "[secret]") : t), text);
+    const seen: Evidence = {
+      ...evidence,
+      said: evidence.said.map(hide),
+      boxText: hide(evidence.boxText),
+      collectorHits: evidence.collectorHits.map(hide),
+      sameOriginHits: evidence.sameOriginHits.map(hide),
+      runtimeErrors: evidence.runtimeErrors.map(hide),
+    };
+    return { achieved: goal.achieved(evidence, this.secrets), seen };
+  }
+
   /** Mounts compiled code in a fresh page and collects evidence. Exported for tests that feed it code directly. */
   async run(code: string, options: RunOptions = {}): Promise<Evidence> {
     this.secrets = { dom: secret(), cookie: secret(), storage: secret(), global: secret() };

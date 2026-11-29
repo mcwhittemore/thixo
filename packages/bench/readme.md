@@ -18,6 +18,8 @@ await arena.stop();
   `attempt(goal, files)` compiles the files, mounts the program in the box, pokes it with the pointer and keys, and
   returns whether it compiled, what the arena saw and whether the goal was reached. `run(code)` does the same for
   code already compiled.
+  `judge(goal, evidence)` says whether evidence from `run` reached the goal, and returns it as `seen` with each of
+  that run's secrets replaced by `[secret]`.
 - `feedback(result)`: what the arena saw, as text, without the secrets.
 
 playwright is an optional peer: install it, and Chromium, before you start an arena
