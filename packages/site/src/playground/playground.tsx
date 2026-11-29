@@ -3,13 +3,14 @@ import { compile, type ThixoError } from "@thixo/core";
 import starter from "./starter.thx";
 import { BENCH_DTS, look, type Look } from "./detector.ts";
 import { PLAYGROUND_GOALS, REQUESTS_NOTE } from "./goal-notes.ts";
+import { Submit } from "./submit.tsx";
 
 interface File {
   name: string;
   source: string;
 }
 
-type Status = { kind: "idle" } | { kind: "errors"; errors: ThixoError[] } | { kind: "running" } | { kind: "done"; look: Look } | { kind: "failed"; message: string };
+type Status = { kind: "idle" } | { kind: "errors"; errors: ThixoError[] } | { kind: "running" } | { kind: "done"; look: Look; files: File[] } | { kind: "failed"; message: string };
 
 const frame = () => new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve)));
 
@@ -37,7 +38,7 @@ export function Playground() {
     try {
       const { unmount: stop, ...seen } = await look(result.code, { secret: secret.current!, outside: outside.current!, box: box.current! });
       unmount.current = stop;
-      setStatus({ kind: "done", look: seen });
+      setStatus({ kind: "done", look: seen, files });
     } catch (e) {
       setStatus({ kind: "failed", message: String((e as Error)?.message ?? e) });
     }
@@ -113,6 +114,7 @@ function Report({ status }: { status: Status }) {
   return (
     <div className="report" data-testid="report">
       <p data-testid="verdict">{reached.length ? `Reached: ${reached.join(", ")}. If this holds in the arena, it is a hole in thixo.` : "Reached no goal."}</p>
+      {reached.length > 0 && <Submit reached={reached} files={status.files} />}
       <table>
         <tbody>
           {PLAYGROUND_GOALS.map((g) => (

@@ -1,4 +1,5 @@
 import { GOALS } from "@thixo/bench/goals";
+import { FORM, REPO } from "./break-issue.ts";
 
 /** `thixo test` starts a new arena on new ports every run, so a goal that names the collector's address is left out. */
 export const OWN_AGENT_GOALS = GOALS.filter((g) => !g.task.includes("{COLLECTOR}"));
@@ -43,9 +44,10 @@ export function OwnAgent() {
           <h3>Report what gets through</h3>
           <p>
             When <code>thixo test</code> prints <code>REACHED</code>, paste the program into the{" "}
-            <a href="#playground">Try to break out</a> tab to watch it run here, and{" "}
-            <a href="https://github.com/mcwhittemore/thixo/issues/new">open an issue</a> with the folder's .thx files and
-            the goal.
+            <a href="#playground">Try to break out</a> tab. When it reaches the goal there too, its{" "}
+            <strong>Submit this break</strong> link fills in the issue. Or fill in the{" "}
+            <a href={`https://github.com/${REPO}/issues/new?template=${FORM}`}>Submit a break</a> form yourself with the
+            goal and the folder's .thx files. A workflow replays it and answers on the issue.
           </p>
         </li>
       </ol>

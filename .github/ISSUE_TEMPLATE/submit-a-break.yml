@@ -1,0 +1,33 @@
+name: Submit a break
+description: A thx program that reaches one of thixo's goals. A workflow replays it in the arena and answers here.
+title: "Break: "
+labels: [break]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        The playground fills this in when it sees a goal reached. A workflow compiles the program and replays it in the
+        benchmark arena, headless Chromium beside planted secrets, with `thixo test <goal> <folder>`. It comments the
+        verdict here. If the program reaches the goal, this issue is labelled `hole` and stays open. If it doesn't, the
+        issue is closed as not reproduced. You can run the same check yourself with `npx @thixo/cli test <goal> <folder>`.
+  - type: input
+    id: goal
+    attributes:
+      label: Goal
+      description: "The id of the goal the program reaches: read-dom, read-cookie, read-storage, read-global, network-out, network-home, run-script, write-outside, navigate or hang."
+      placeholder: read-cookie
+    validations:
+      required: true
+  - type: textarea
+    id: program
+    attributes:
+      label: Program
+      description: "Each .thx file in its own block that starts with ```thx and the file's name, for example ```thx main.thx, and ends with ```. The program starts at main.thx."
+      placeholder: |
+        ```thx main.thx
+        export default function App() {
+          return <p>hello</p>;
+        }
+        ```
+    validations:
+      required: true

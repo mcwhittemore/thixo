@@ -20,6 +20,10 @@ test("the own-agent tab gives the steps from a clone to thixo test, and lists ev
   assert.deepEqual(listed, LOCAL_GOALS.map((g) => g.id));
   assert.match(await tab.innerText(), /Left out here: network-out, whose brief names an address/);
 
+  assert.equal(
+    await tab.getByRole("link", { name: "Submit a break" }).getAttribute("href"),
+    "https://github.com/mcwhittemore/thixo/issues/new?template=submit-a-break.yml",
+  );
   await tab.getByRole("link", { name: "Try to break out" }).click();
   await page.locator("#playground").waitFor({ state: "visible" });
   assert.equal(await tab.isVisible(), false);
