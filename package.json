@@ -14,6 +14,7 @@
     "test": "npm run test -w @thixo/core -w @thixo/cli -w @thixo/site -w thixo-bench && npm run test:scripts",
     "typecheck": "tsc -b packages/core packages/cli packages/react && tsc -p bench && tsc -p scripts && tsc -p packages/site && tsc -p .claude/skills/verify-thixo/scripts",
     "bench": "npm run bench -w thixo-bench --",
+    "test:budget": "npm run test:budget -w @thixo/core",
     "test:scripts": "node --import tsx --test \"scripts/test/**/*.test.ts\"",
     "check-versions": "node --import tsx scripts/src/check-versions.ts",
     "release": "node --import tsx scripts/src/release.ts"

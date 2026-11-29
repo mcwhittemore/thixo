@@ -20,9 +20,10 @@ else r.errors;    // [{ file, line, column, code, message, hint? }]
   declarations are checked once per process.
 
 It has no dependencies. The parser, the type check and the hash are its own, and nothing in the compile path needs
-Node, so a host can compile on an edge worker, in a browser or in Node. `test/budget.check.ts` holds the package to
-a size and a speed: the bundle under 100 KB gzipped, and the first compile in a fresh process under 5 ms for Spin,
-the orbit fixture and the todo-list fixture. To make that first compile fast, the module compiles a warm-up program
+Node, so a host can compile on an edge worker, in a browser or in Node. `test/install.test.ts` holds the bundle under
+100 KB gzipped. `test/budget.check.ts` (`npm run test:budget`) sets a speed goal: the first compile in a fresh
+process under 5 ms for Spin, the orbit fixture and the todo-list fixture. Timings depend on the machine, so the goal
+is for a developer's machine and doesn't block a release. To make that first compile fast, the module compiles a warm-up program
 (`src/compiler/warm-up.ts`) when it loads, which adds about 45 ms to the import; an edge worker pays that at
 startup, not in a request.
 
