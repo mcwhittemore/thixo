@@ -11,11 +11,14 @@ mount them with `@thixo/react`, and show how to install thixo.
 - `site-live` compiles a program in the page and mounts it in a `[data-testid="box"]` element, which animates.
 - `site-errors` shows a program's compile or run-time error in a `.error` element, not the console.
 - `site-install` shows the install, compile and mount steps (`#install`).
-- `site-sections` links each section from the nav, by its `#id`.
+- `site-tabs` splits the site into tabs: Home (`#home`, holding `#live` and `#install`), Gallery (`#gallery`),
+  Escapes (`#escapes`) and Try to break out (`#playground`). The hash picks the tab, so a link, a reload and back
+  and forward land on it; only that tab's page is shown, and the others stay mounted, hidden, so what was typed in
+  one survives a switch.
 
 ## How to get to it (user POV)
 
-- Open the site's URL (`/thixo/` on GitHub Pages) and read, scroll, and use what each section offers.
+- Open the site's URL (`/thixo/` on GitHub Pages), pick a tab from the bar at the top, and use what it offers.
 
 ## Driving it with verify-thixo
 
@@ -63,8 +66,11 @@ Preconditions:
   non-empty: assert on its content rather than on `ok`.
 - A program's run-time error can reach the page as a plain object, which Playwright's `pageErrors` records as
   `"Object"`. `uncaught` has what it was, for example `{"name":"Error","message":"boom-37"}`.
-- `type` clicks the element's centre first, so the pointer moves there.
+- `type` clicks the element's centre first, so the pointer moves there, and in a textarea the text lands in the
+  middle of what was there, not at the end.
 - Box coordinates from `pointer` with `in` count from the element's border edge; the program sees them 1 px less
   inside the box's border.
+- `text` is the page's visible text, so a step's `text` holds only the shown tab. `goto` scrolls to the element
+  with that id; each tab's wrapper has the tab's id, so `{"goto": "#gallery"}` opens and shows the gallery.
 - Timing values differ every run. Assert that frames differ, not on the angles.
 - `--out` and `@file` paths are relative to where you run the script.

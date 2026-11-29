@@ -1,29 +1,50 @@
+import { useEffect, useState } from "react";
 import { createRoot } from "react-dom/client";
-import { Install } from "./install.tsx";
-import { SECTIONS } from "./sections.tsx";
+import { pageFor, PAGES } from "./pages.tsx";
+
+function useHash(): string {
+  const [hash, setHash] = useState(location.hash);
+  useEffect(() => {
+    const changed = () => setHash(location.hash);
+    addEventListener("hashchange", changed);
+    return () => removeEventListener("hashchange", changed);
+  }, []);
+  return hash;
+}
 
 function Site() {
+  const hash = useHash();
+  const current = pageFor(hash);
+
+  useEffect(() => {
+    const target = hash.slice(1);
+    const anchor = target && current.anchors.includes(target) ? document.getElementById(target) : null;
+    if (anchor) anchor.scrollIntoView();
+    else scrollTo(0, 0);
+  }, [hash, current]);
+
   return (
     <>
-      <header className="header">
-        <h1>thixo</h1>
-        <p className="tagline">Let your users embed code in your site, safely.</p>
-        <Install />
+      <header className="topbar">
+        <a className="brand" href="#home">
+          thixo
+        </a>
+        <nav className="tabs" aria-label="Pages">
+          {PAGES.map((p) => (
+            <a key={p.id} href={`#${p.id}`} aria-current={p === current ? "page" : undefined}>
+              {p.title}
+            </a>
+          ))}
+        </nav>
+        <a className="github" href="https://github.com/mcwhittemore/thixo">
+          GitHub
+        </a>
       </header>
-      <nav className="nav">
-        {SECTIONS.map((s) => (
-          <a key={s.id} href={`#${s.id}`}>
-            {s.title}
-          </a>
-        ))}
-        <a href="https://github.com/mcwhittemore/thixo">GitHub</a>
-      </nav>
       <main>
-        {SECTIONS.map((s) => (
-          <section key={s.id} id={s.id} className="section">
-            <h2>{s.title}</h2>
-            {s.body()}
-          </section>
+        {PAGES.map((p) => (
+          <div key={p.id} id={p.id} className="page" hidden={p !== current}>
+            {p.body()}
+          </div>
         ))}
       </main>
     </>
