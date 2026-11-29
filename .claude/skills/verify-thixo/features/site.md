@@ -12,9 +12,11 @@ mount them with `@thixo/react`, and show how to install thixo.
 - `site-errors` shows a program's compile or run-time error in a `.error` element, not the console.
 - `site-install` shows the install, compile and mount steps (`#install`).
 - `site-tabs` splits the site into tabs: Home (`#home`, holding `#live` and `#install`), Gallery (`#gallery`),
-  Escapes (`#escapes`) and Try to break out (`#playground`). The hash picks the tab, so a link, a reload and back
+  Escapes (`#escapes`), Try to break out (`#playground`) and Bring your own agent (`#own-agent`). The hash picks the tab, so a link, a reload and back
   and forward land on it; only that tab's page is shown, and the others stay mounted, hidden, so what was typed in
   one survives a switch.
+- `site-own-agent` (`#own-agent`) gives the steps from a clone to `npm run bench -- workspace <goal> <folder>` and
+  `thixo test`, and lists the goals that command accepts.
 
 ## How to get to it (user POV)
 
