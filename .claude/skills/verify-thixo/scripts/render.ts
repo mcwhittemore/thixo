@@ -158,7 +158,7 @@ async function main(args: string[]): Promise<number> {
       await shot("pointer-dragged");
       // Touch goes through CDP: Playwright's touchscreen only taps, and a finger drag is the case touch-action matters for.
       const cdp = await page.context().newCDPSession(page);
-      const touch = (type: string, points: { x: number; y: number }[]) => cdp.send("Input.dispatchTouchEvent", { type, touchPoints: points });
+      const touch = (type: "touchStart" | "touchMove" | "touchEnd", points: { x: number; y: number }[]) => cdp.send("Input.dispatchTouchEvent", { type, touchPoints: points });
       await page.mouse.move(b.x + 450, b.y + 320);
       await touch("touchStart", [{ x: b.x + 300, y: b.y + 75 }]);
       await touch("touchEnd", []);
