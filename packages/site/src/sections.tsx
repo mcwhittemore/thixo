@@ -1,5 +1,6 @@
 import type { ReactNode } from "react";
 import spin from "../programs/spin/main.thx";
+import { Escapes } from "./escapes-section.tsx";
 import { Gallery } from "./gallery.tsx";
 import { LiveProgram } from "./live-program.tsx";
 import { Playground } from "./playground/playground.tsx";
@@ -34,6 +35,11 @@ export const SECTIONS: Section[] = [
     id: "gallery",
     title: "Gallery",
     body: () => <Gallery />,
+  },
+  {
+    id: "escapes",
+    title: "Escapes",
+    body: () => <Escapes />,
   },
   {
     id: "playground",

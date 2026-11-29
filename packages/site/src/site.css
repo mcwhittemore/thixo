@@ -44,3 +44,8 @@ button:disabled { opacity: 0.6; cursor: default; }
 .source { display: grid; gap: 8px; min-width: 0; }
 .source figure { margin: 0; }
 .source figcaption { font: 12px ui-monospace, monospace; color: #56625b; margin-bottom: 2px; }
+.escape { margin-bottom: 24px; }
+.escape h3 { margin: 0 0 8px; }
+.escape h4 { margin: 0 0 6px; font-size: 13px; text-transform: uppercase; letter-spacing: 0.04em; color: #56625b; }
+.pair { display: grid; gap: 16px; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); align-items: start; }
+.compile-error { margin-top: 8px; background: #3a1d1a; color: #ffd9d4; white-space: pre-wrap; }
