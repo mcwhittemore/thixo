@@ -82,8 +82,8 @@ test("a malformed submission is told what is wrong and closed, and never reaches
   assert.equal(v.kind, "malformed");
   const r = report(v, URL_);
   assert.match(r.comment, /^\*\*Malformed\.\*\*/);
-  assert.match(r.comment, /- "read-everything" isn't a goal\./);
-  assert.match(r.comment, /- "\.\.\/main\.thx" isn't a file name/);
+  assert.match(r.comment, /- `"read-everything"` isn't a goal\./);
+  assert.match(r.comment, /- `"\.\.\/main\.thx"` isn't a file name/);
   assert.equal(r.close, true);
   assert.equal(r.label, null);
 });

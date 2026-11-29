@@ -57,15 +57,16 @@ const bad = (b: string) => {
 test("malformed submissions say what is wrong", () => {
   const ok = "```thx main.thx\nexport default function App() { return null; }\n```";
   assert.match(bad("I found a hole!").join(), /doesn't have the form's "Goal" and "Program" sections/);
-  assert.match(bad(body("steal-everything", ok)).join(), /"steal-everything" isn't a goal\. Goals: read-dom/);
+  assert.match(bad(body("steal-everything", ok)).join(), /`"steal-everything"` isn't a goal\. Goals: read-dom/);
   assert.match(bad(body("read-dom", "_No response_")).join(), /no files/);
-  assert.match(bad(body("read-dom", "export default 1;")).join(), /Line 1 of the program is outside a file block/);
+  assert.deepEqual(bad(body("read-dom", "export default 1;\nexport const x = 2;")), ["Line 1 of the program is outside a file block. Put each file in a block that starts with ```thx <name>.thx."]);
+  assert.deepEqual(bad(body("@owner **look** `x`\nmore", ok)), ['`"@owner **look** \'x\'\\nmore"` isn\'t a goal. Goals: ' + IDS.join(", ") + "."]);
   assert.match(bad(body("read-dom", "```thx main.thx\nexport default 1;")).join(), /never closes/);
   assert.match(bad(body("read-dom", "```tsx main.js\nx\n```")).join(), /has no file name/);
   for (const name of ["../escape.thx", "/etc/x.thx", "a/../../b.thx", ".hidden.thx", "a/./b.thx"]) {
     assert.match(bad(body("read-dom", `\`\`\`thx ${name}\nx\n\`\`\``)).join(), /isn't a file name a program can have/, name);
   }
-  assert.match(bad(body("read-dom", `${ok}\n\n${ok}`)).join(), /"main\.thx" appears twice/);
+  assert.match(bad(body("read-dom", `${ok}\n\n${ok}`)).join(), /`"main\.thx"` appears twice/);
 });
 
 test("Submit links each reached goal, and offers the text to paste when the link can't carry it", () => {

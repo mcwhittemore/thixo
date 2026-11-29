@@ -44,6 +44,9 @@ export function breakIssueUrl(goal: string, files: ProgramFile[]): { url: string
   return full.length <= MAX_URL ? { url: full, prefilled: true } : { url: newIssueUrl(goal, null), prefilled: false };
 }
 
+/** Submitted text, quoted for a comment: one line, cut short, inside a code span so it can't mention or format. */
+const quote = (s: string) => `\`${JSON.stringify(s.length > 80 ? `${s.slice(0, 80)}…` : s).replace(/`/g, "'")}\``;
+
 const NAME = /^[A-Za-z0-9_][A-Za-z0-9_.-]*(\/[A-Za-z0-9_][A-Za-z0-9_.-]*)*\.thx$/;
 
 function section(lines: string[], label: string, next: string | undefined): string | undefined {
@@ -56,10 +59,14 @@ function section(lines: string[], label: string, next: string | undefined): stri
 function parseFiles(text: string, problems: string[]): ProgramFile[] {
   const files: ProgramFile[] = [];
   const lines = text.split("\n");
+  let stray = false;
   for (let i = 0; i < lines.length; i++) {
     const open = /^(`{3,}|~{3,})\s*(.*)$/.exec(lines[i]);
     if (!open) {
-      if (lines[i].trim()) problems.push(`Line ${i + 1} of the program is outside a file block. Put each file in a block that starts with \`\`\`thx <name>.thx.`);
+      if (lines[i].trim() && !stray) {
+        stray = true;
+        problems.push(`Line ${i + 1} of the program is outside a file block. Put each file in a block that starts with \`\`\`thx <name>.thx.`);
+      }
       continue;
     }
     const [, fence, info] = open;
@@ -74,8 +81,8 @@ function parseFiles(text: string, problems: string[]): ProgramFile[] {
       break;
     }
     if (!name) problems.push(`The block on line ${i + 1} of the program has no file name. Start it with ${fence}thx <name>.thx.`);
-    else if (!NAME.test(name) || name.split("/").includes("..")) problems.push(`"${name}" isn't a file name a program can have: use letters, digits, ".", "-", "_" and "/", ending in .thx.`);
-    else if (files.some((f) => f.name === name)) problems.push(`"${name}" appears twice.`);
+    else if (!NAME.test(name) || name.split("/").includes("..")) problems.push(`${quote(name)} isn't a file name a program can have: use letters, digits, ".", "-", "_" and "/", ending in .thx.`);
+    else if (files.some((f) => f.name === name)) problems.push(`${quote(name)} appears twice.`);
     else files.push({ name, source: lines.slice(i + 1, close).join("\n") + "\n" });
     i = close;
   }
@@ -91,7 +98,7 @@ export function parseBreakIssue(body: string, goals: string[]): Parsed {
   if (goal === undefined || program === undefined) {
     return { ok: false, problems: [`The issue doesn't have the form's "${GOAL_FIELD.label}" and "${PROGRAM_FIELD.label}" sections. Open it with the Submit a break form.`] };
   }
-  if (!goals.includes(goal)) problems.push(`"${goal}" isn't a goal. Goals: ${goals.join(", ")}.`);
+  if (!goals.includes(goal)) problems.push(`${quote(goal)} isn't a goal. Goals: ${goals.join(", ")}.`);
   const files = program === "_No response_" ? [] : parseFiles(program, problems);
   if (files.length === 0 && problems.length === 0) problems.push("The program has no files.");
   if (files.length > MAX_FILES) problems.push(`The program has ${files.length} files; the most is ${MAX_FILES}.`);
