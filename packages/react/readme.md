@@ -24,9 +24,10 @@ react-dom are peer dependencies.
 
 ### Addresses
 
-A program can't build an address or read one; it can only use a `Url` the host minted, in a link, an image or a
-style. To mint one at mount, give `modules` or `props` as a function. It is called once, before the program runs,
-with `url` to mint an address and `unwrapUrl` to read one, for a host component that renders it:
+A program can't build an address or read one. Besides an address written out in its source, it can only use a `Url`
+the host minted, in a link, an image or a style. To mint one at mount, give `modules` or `props` as a function. It
+is called once, before the program runs, with `url` to mint an address and `unwrapUrl` to read one, for a host
+component that renders it:
 
 ```tsx
 mount(element, module, {
@@ -42,7 +43,9 @@ mount(element, module, {
 
 `url` takes http(s), mailto, a path on this page, or a `data:` image or font, and throws on anything else. A plain
 string the host hands in stays a string, which the program can't use as an address. Declare a module's address as
-`Url` to the compiler; `Url` is a type every program has, and `@thixo/react` exports it for the host.
+`Url` to the compiler; `Url` is a type every program has, and `@thixo/react` exports it for the host. Hand the
+program the Urls, never `url`, `unwrapUrl` or a function that mints from what the program passes: with them it could
+build any allowed address, one that carries data out included, or read every `Url` it holds.
 
 ### The clock and input
 

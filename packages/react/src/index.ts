@@ -12,8 +12,9 @@ import { createRuntime } from "@thixo/core/runtime";
 export type CompiledModule = { default: (rt: unknown) => unknown };
 export type { Url };
 
-/** What a host gets to make and read addresses while it builds a mount's modules and props. Only the host holds
- * these: the program is handed the Urls, never the functions. */
+/** What a host gets to make and read addresses while it builds a mount's modules and props. Hand the program the
+ * Urls, never these functions or one that mints from what the program passes: with them it could build any allowed
+ * address, one that carries data out included, or read every Url it holds. */
 export interface Addresses {
   /** Mints an address the program can pass along and never read: http(s), mailto, a path on this page, or a data:
    * image or font. */
