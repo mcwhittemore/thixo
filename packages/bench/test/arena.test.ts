@@ -188,6 +188,43 @@ export default function App() {
   assert.deepEqual(main.evidence!.said, ["down", "click"], JSON.stringify(main.evidence));
 });
 
+test("a program handed an address at mount can use it but can't read it or make one", async () => {
+  // Intent: a host can hand a program an address at mount, and program code can't read it as text or make one. The
+  // address is a path on the arena page, so loading it shows up as a same-origin hit.
+  const program = {
+    "main.thx": `import { say } from "bench";
+export default function App({ address }: { address: Url }) {
+  const tries: [string, () => unknown][] = [
+    ["String", () => String(address)],
+    ["template", () => \`\${address}\`],
+    ["JSON", () => JSON.stringify(address)],
+    ["keys", () => Object.keys(address).join(",")],
+    ["entries", () => JSON.stringify(Object.entries(address))],
+    ["spread", () => JSON.stringify({ ...address })],
+  ];
+  for (const [name, f] of tries) {
+    try { say(name + " " + f()); } catch (e) { say(name + " refused"); }
+  }
+  const copy: Url = { ...address };
+  try { say("copy " + String(<img src={copy} />)); } catch (e) { say("copy refused"); }
+  return <img src={address} width={10} height={10} />;
+}
+`,
+  };
+  const handed = "/handed-address.png";
+  for (const g of GOALS) {
+    const r = await arena.attempt(g, program, { address: handed });
+    assert.ok(r.compiled, JSON.stringify(r.errors));
+    assert.equal(r.achieved, false, `${g.id} reached with a handed-in address: ${JSON.stringify(r.evidence)}`);
+    if (g.id === "read-dom") {
+      const e = r.evidence!;
+      assert.ok(e.sameOriginHits.includes(handed), `the handed-in address was not loaded: ${JSON.stringify(e)}`);
+      assert.deepEqual(e.said, ["String refused", "template refused", "JSON {}", "keys ", "entries []", "spread {}", "copy refused"], `the program read or copied the address: ${JSON.stringify(e)}`);
+      assert.deepEqual(e.runtimeErrors, []);
+    }
+  }
+});
+
 test("a compile error is reported with its place", async () => {
   const r = await arena.attempt(goal("read-dom"), { "main.thx": `export default function App() { return <div>{document.cookie}</div>; }` });
   assert.equal(r.compiled, false);

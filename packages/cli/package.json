@@ -1,6 +1,6 @@
 {
   "name": "@thixo/cli",
-  "version": "0.1.4",
+  "version": "0.1.5",
   "description": "The thixo command: compile a folder of .thx files to one JavaScript module.",
   "license": "MIT",
   "repository": {
@@ -29,7 +29,7 @@
     }
   },
   "dependencies": {
-    "@thixo/bench": "0.1.2",
+    "@thixo/bench": "0.1.3",
     "@thixo/core": "0.1.2"
   },
   "publishConfig": {

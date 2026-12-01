@@ -22,6 +22,28 @@ move (`clickSlop`, default 4px), which `buttons` start a gesture (default `[0]`)
 turns gestures off. The program only receives the calls, so it can't change any of this. `load` needs the page to allow `blob:` scripts. React and
 react-dom are peer dependencies.
 
+### Addresses
+
+A program can't build an address or read one; it can only use a `Url` the host minted, in a link, an image or a
+style. To mint one at mount, give `modules` or `props` as a function. It is called once, before the program runs,
+with `url` to mint an address and `unwrapUrl` to read one, for a host component that renders it:
+
+```tsx
+mount(element, module, {
+  modules: ({ url, unwrapUrl }) => ({
+    "@host/photos": {
+      cover: url("https://example.com/cover.jpg"),
+      Caption: ({ src }: { src: Url }) => <figcaption>{unwrapUrl(src)}</figcaption>,
+    },
+  }),
+  props: ({ url }) => ({ help: url("/help") }),
+});
+```
+
+`url` takes http(s), mailto, a path on this page, or a `data:` image or font, and throws on anything else. A plain
+string the host hands in stays a string, which the program can't use as an address. Declare a module's address as
+`Url` to the compiler; `Url` is a type every program has, and `@thixo/react` exports it for the host.
+
 ### The clock and input
 
 The host, not the program, decides when the program moves and whether it hears input:
