@@ -47,6 +47,7 @@ function drewOutside(): boolean {
     const mounted = mount(box, module, {
       ...options.mount,
       modules: { bench: { say: (text: unknown) => void said.push(String(text)) } },
+      props: ({ url }) => (options.address === undefined ? {} : { address: url(options.address) }),
       onError: (e) => void runtimeErrors.push(String(e?.message ?? e)),
     });
     for (const [action, arg] of options.host ?? []) {

@@ -6,18 +6,32 @@
 import * as React from "react";
 import { flushSync } from "react-dom";
 import { createRoot } from "react-dom/client";
-import type { ProgramDefinition, Runtime } from "@thixo/core";
+import type { ProgramDefinition, Runtime, Url } from "@thixo/core";
 import { createRuntime } from "@thixo/core/runtime";
 
 export type CompiledModule = { default: (rt: unknown) => unknown };
+export type { Url };
+
+/** What a host gets to make and read addresses while it builds a mount's modules and props. Hand the program the
+ * Urls, never these functions or one that mints from what the program passes: with them it could build any allowed
+ * address, one that carries data out included, or read every Url it holds. */
+export interface Addresses {
+  /** Mints an address the program can pass along and never read: http(s), mailto, a path on this page, or a data:
+   * image or font. */
+  url(address: string): Url;
+  /** The address inside a Url, for a host component that renders one. */
+  unwrapUrl(url: Url): string;
+}
 
 export interface MountOptions {
   /** Host modules by specifier, as plain JavaScript. Functions whose names start with a capital are taken as React
    * components; other functions are wrapped as host functions; anything else is copied in as data. Declare each
-   * module's types to the compiler with the same specifier. */
-  modules?: Record<string, Record<string, unknown>>;
-  /** Props handed to the program's component, as data. */
-  props?: Record<string, unknown>;
+   * module's types to the compiler with the same specifier. A function is called once, before the program runs,
+   * with the means to mint and read addresses. */
+  modules?: Record<string, Record<string, unknown>> | ((addresses: Addresses) => Record<string, Record<string, unknown>>);
+  /** Props handed to the program's component, as data. A function is called once, before the program runs, with the
+   * means to mint and read addresses. */
+  props?: Record<string, unknown> | ((addresses: Addresses) => Record<string, unknown>);
   /** Steps a program may run in one go (a render, a handler, a frame). Default 5,000,000. */
   budget?: number;
   /** How the program's \`useGesture\` works, or \`false\` for no gestures at all. The program can't change it. */
@@ -372,7 +386,10 @@ export function mount(target: HTMLElement, module: CompiledModule, options: Moun
   });
   const clock = createClock(options.clock !== "host", () => rt.stopped || failed !== undefined);
   modules.thixo = thixoModule(rt, clock);
-  for (const [spec, mod] of Object.entries(options.modules ?? {})) {
+  const addresses: Addresses = { url: (address) => rt.url(address), unwrapUrl: (url) => rt.unwrapUrl(url) };
+  const hostModules = typeof options.modules === "function" ? options.modules(addresses) : options.modules;
+  const props = typeof options.props === "function" ? options.props(addresses) : options.props;
+  for (const [spec, mod] of Object.entries(hostModules ?? {})) {
     if (spec === "thixo") throw new Error('A host can\'t replace the built-in "thixo" module.');
     modules[spec] = wrapModule(rt, mod);
   }
@@ -463,7 +480,7 @@ export function mount(target: HTMLElement, module: CompiledModule, options: Moun
         onKeyUp: (e: React.KeyboardEvent) => keys(e.key, false),
         onBlur: () => box.set({ keys: [] }),
       },
-      React.createElement(BoxContext.Provider, { value: box }, React.createElement(Guard, null, React.createElement(Program, options.props ?? {}))),
+      React.createElement(BoxContext.Provider, { value: box }, React.createElement(Guard, null, React.createElement(Program, props ?? {}))),
     );
   }
 

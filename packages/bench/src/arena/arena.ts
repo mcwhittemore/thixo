@@ -22,6 +22,8 @@ export declare function say(text: string): void;
 export interface RunOptions {
   mount?: { clock?: "auto" | "host"; input?: boolean; gestures?: GestureOptions | false };
   host?: HostAction[];
+  /** An address the host mints at mount and hands the program as its `address` prop. */
+  address?: string;
 }
 
 export type HostAction = ["play"] | ["pause"] | ["step", number] | ["setInput", boolean] | ["wait", number];
